@@ -1,0 +1,37 @@
+var SHEET_ID = '1SgwoUPPIxZmJZhO15lYLIyVYa9XSElbSUdWJF353RFM'; 
+var SHEET_NAME = 'ຝາກ-ຖອນ'; // 
+
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('index')
+      .setTitle('ระบบบันทึก ฝาก-ถอน')
+      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
+      .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function saveData(data) {
+  var sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SHEET_NAME);
+  
+  if (!sheet) {
+    throw new Error("ไม่พบ Sheet ที่ชื่อ " + SHEET_NAME);
+  }
+  
+  // จัดเรียงข้อมูลให้ตรงกับคอลัมน์ Date ถึง Remark ของคุณ
+  var rowData = [
+    data.date,          // Date
+    data.time,          // Time
+    data.userId,        // User ID
+    data.accountName,   // Account Name
+    data.accountNumber, // Account Number
+    data.type,          // Type
+    data.currency,      // Currency
+    data.amount,        // Amount
+    data.fee,           // Fee
+    data.credit,        // Credit
+    data.bankAccount,   // Bank Account
+    data.working,       // Working
+    data.remark         // Remark
+  ];
+  
+  sheet.appendRow(rowData);
+  return true;
+}
